@@ -1,0 +1,918 @@
+/* Geist e Geist Pixel (SIL Open Font License), em assets/fonts */
+@font-face{font-family:"Geist";font-weight:100 900;font-display:block;src:url("../assets/fonts/Geist.woff2") format("woff2")}
+@font-face{font-family:"Geist Pixel";font-display:block;src:url("../assets/fonts/GeistPixel.woff2") format("woff2")}
+:root{
+  --bg:#100f14; --ink:#f3f1ec; --accent:#ffab85; --word:#ffe4c4; --status:#2fd673; --brand:#c9271c; --wave:#ffe6d2;
+  --pad:20px;
+  --hh:64px;   /* altura da barra do topo (o antigo tinha 60px); hero, menu e seções usam esse valor */
+  --col:calc((min(100vw,430px) - var(--pad) * 2) / 6); /* largura de cada coluna das linhas-guia */
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.menu-open{overflow:hidden}
+body{color:var(--ink);font-family:"Geist",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+main{position:relative;z-index:1}   /* o conteúdo fica acima do rodapé revelado (que fica parado atrás dele) */
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:100%;max-width:430px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- Topo ---------- */
+.header{position:fixed;z-index:30;inset:0 0 auto;padding-top:var(--safe-t);border-bottom:2px solid transparent;transition:background-color .3s,border-color .3s,color .3s}
+/* começou a rolar: fundo branco levemente transparente, com contorno sutil embaixo */
+.header.is-scrolled{background:rgba(255,255,255,.93);color:var(--bg);border-bottom-color:rgba(16,15,20,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.header__in{height:var(--hh);display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-block;font-size:18px;font-weight:600;letter-spacing:-.045em;line-height:44px;white-space:nowrap}
+.hright{display:flex;align-items:center;gap:20px}
+/* botão de idioma PT / EN: o idioma atual fica aceso, o outro apagado */
+.lang{display:flex;align-items:center;gap:.4em;height:44px;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+.lang__o{opacity:.5;transition:opacity .2s}
+.lang__o.is-on{opacity:1}
+.lang__s{opacity:.3}
+.lang:hover .lang__o:not(.is-on){opacity:1}
+.toggle{display:flex;align-items:center;gap:10px;height:44px;font-size:14px;letter-spacing:-.02em}
+.toggle__label{display:grid;height:20px;line-height:20px;overflow:hidden;text-align:right}
+.toggle__label span{grid-area:1/1;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.toggle__label span+span{transform:translateY(110%)}
+.menu-open .toggle__label span:first-child{transform:translateY(-110%)}
+.menu-open .toggle__label span+span{transform:translateY(0)}
+.toggle__icon{position:relative;width:14px;height:14px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.toggle__icon::before,.toggle__icon::after{content:"";position:absolute;background:currentColor;left:0;top:6.25px;width:14px;height:1.5px}
+.toggle__icon::after{transform:rotate(90deg)}
+.menu-open .toggle__icon{transform:rotate(135deg)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;overflow:hidden;isolation:isolate}
+/* degradê quente: mesmas posições do anterior, só as cores mudaram (a seção Processo usa o mesmo) */
+.hero__bg,.proc__bg,.foot__bg,.about__peekbg{
+  position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(124.3% 34.6% at 49.1% 30.8%,rgba(34,22,35,0.289) 0%,rgba(34,22,35,0.266) 20%,rgba(34,22,35,0.204) 40%,rgba(34,22,35,0.140) 55%,rgba(34,22,35,0.075) 70%,rgba(34,22,35,0.022) 85%,rgba(34,22,35,0.000) 100%),
+    radial-gradient(24.0% 40.1% at 87.0% 94.0%,rgba(169,0,0,0.224) 0%,rgba(169,0,0,0.206) 20%,rgba(169,0,0,0.158) 40%,rgba(169,0,0,0.109) 55%,rgba(169,0,0,0.058) 70%,rgba(169,0,0,0.017) 85%,rgba(169,0,0,0.000) 100%),
+    radial-gradient(35.2% 37.9% at 28.3% 90.6%,rgba(191,20,21,0.635) 0%,rgba(191,20,21,0.585) 20%,rgba(191,20,21,0.448) 40%,rgba(191,20,21,0.309) 55%,rgba(191,20,21,0.165) 70%,rgba(191,20,21,0.049) 85%,rgba(191,20,21,0.000) 100%),
+    radial-gradient(46.2% 44.7% at 60.1% 93.1%,rgba(255,189,59,0.817) 0%,rgba(255,189,59,0.753) 20%,rgba(255,189,59,0.576) 40%,rgba(255,189,59,0.397) 55%,rgba(255,189,59,0.212) 70%,rgba(255,189,59,0.063) 85%,rgba(255,189,59,0.000) 100%),
+    radial-gradient(60.7% 62.3% at 67.6% 77.7%,rgba(224,29,22,1.000) 0%,rgba(224,29,22,0.922) 20%,rgba(224,29,22,0.706) 40%,rgba(224,29,22,0.487) 55%,rgba(224,29,22,0.260) 70%,rgba(224,29,22,0.077) 85%,rgba(224,29,22,0.000) 100%),
+    radial-gradient(77.0% 61.6% at 39.7% 78.4%,rgba(164,23,23,1.000) 0%,rgba(164,23,23,0.922) 20%,rgba(164,23,23,0.706) 40%,rgba(164,23,23,0.487) 55%,rgba(164,23,23,0.260) 70%,rgba(164,23,23,0.077) 85%,rgba(164,23,23,0.000) 100%),
+    radial-gradient(20.6% 42.8% at 81.6% 81.1%,rgba(73,0,51,1.000) 0%,rgba(73,0,51,0.922) 20%,rgba(73,0,51,0.706) 40%,rgba(73,0,51,0.487) 55%,rgba(73,0,51,0.260) 70%,rgba(73,0,51,0.077) 85%,rgba(73,0,51,0.000) 100%),
+    radial-gradient(39.8% 56.9% at 33.5% 94.2%,rgba(160,122,63,1.000) 0%,rgba(160,122,63,0.922) 20%,rgba(160,122,63,0.706) 40%,rgba(160,122,63,0.487) 55%,rgba(160,122,63,0.260) 70%,rgba(160,122,63,0.077) 85%,rgba(160,122,63,0.000) 100%),
+    linear-gradient(180deg,rgb(17,15,19) 0%,rgb(15,14,16) 15%,rgb(10,12,13) 28%,rgb(8,11,15) 40%,rgb(6,13,20) 52%,rgb(17,19,25) 64%,rgb(0,11,27) 78%,rgb(18,0,25) 90%,rgb(69,0,22) 100%);
+}
+/* Rodapé da página inicial e faixa do Sobre: o degradê fica parado na janela (paralaxe) e é recortado pela caixa de cada um.
+   Os dois usam exatamente a mesma caixa (a janela inteira), então batem sempre, sem emenda, no desktop e no celular
+   (não depende de background-attachment:fixed, que o iPhone ignora). */
+.foot--full.is-reveal{clip-path:inset(0)}
+.foot--full.is-reveal .foot__bg,.about.has-peek .about__peekbg{position:fixed;inset:0;width:100%;height:100%}
+/* celular/tablet (sem o modo revelado): sem paralaxe; a faixa é a cor sólida do topo do rodapé, então os dois se encontram sem emenda */
+.about:not(.has-peek) .about__peekbg{background:#120f14}
+/* sem o modo revelado (celular/tablet): a faixa já faz o respiro de cima do Agendar, então o rodapé começa colado nela
+   (o espaço entre o fim do branco e o "(05)" fica parecido com o do pé do Sobre) */
+.foot--full:not(.is-reveal){padding-top:0}
+/* onda de pontos no toque */
+.hero__dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* linhas verticais */
+.hero__grid,.about__peekgrid{
+  position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(50% - var(--col) * 3);
+  width:calc(var(--col) * 6 + 1px);
+  background:linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px) 0 0/calc((100% - 1px) / 6) 100%;
+}
+.hero__in{display:flex;flex-direction:column;padding-top:calc(var(--hh) + var(--safe-t));padding-bottom:var(--safe-b)}
+
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.meta__year{color:rgba(243,241,236,.66)}
+.status{display:flex;align-items:center;gap:10px}
+.dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--status)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+
+.hero__content{margin-top:auto;padding-top:48px;text-shadow:0 1px 14px rgba(70,10,4,.45)}
+/* headline em 3 linhas; o tamanho acompanha a largura da tela (40px em 390px) */
+.title{font-weight:500;font-size:min(42px,calc((min(100vw,430px) - var(--pad) * 2) * .11429));letter-spacing:-.05em}
+.title__fixed{display:block;line-height:1.1;white-space:nowrap}
+.title__line{display:flex;align-items:baseline;margin-top:-.03em;line-height:1.16;white-space:nowrap}
+.title__prefix{white-space:pre}
+/* área da palavra rotativa, com fade em cima e embaixo */
+.rotator{
+  --travel:1.3em;           /* distância entre a letra que sai e a que entra */
+  display:grid;justify-items:start;color:var(--word);
+  font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:.96em;letter-spacing:-.035em;
+  padding-bottom:.08em;margin-bottom:-.08em;
+  -webkit-mask-image:linear-gradient(transparent .04em,#000 .2em,#000 calc(100% - .11em),transparent);
+          mask-image:linear-gradient(transparent .04em,#000 .2em,#000 calc(100% - .11em),transparent);
+}
+.word{grid-area:1/1;white-space:nowrap;-webkit-text-stroke:.01em currentColor} /* o contorno encorpa a fonte pixel */
+.char--space{margin:0 -.05em}
+.char{
+  display:inline-block;white-space:pre;opacity:0;transform:translateY(var(--travel));
+  transition:transform var(--speed,700ms) cubic-bezier(.7,0,.2,1),opacity var(--speed,700ms) cubic-bezier(.6,0,.3,1);
+  transition-delay:var(--d,0ms);
+}
+.word.is-in .char{opacity:1;transform:translateY(0)}
+.word.is-out .char{
+  opacity:0;transform:translateY(calc(var(--travel) * -1));
+  /* a letra que sai apaga antes de alcançar a linha de cima */
+  transition:transform var(--speed,700ms) cubic-bezier(.7,0,.2,1),opacity calc(var(--speed,700ms) * .65) cubic-bezier(.4,0,.4,1);
+  transition-delay:var(--d,0ms);
+}
+
+.lead span{display:block;white-space:nowrap}
+.lead .lead__s{display:inline}
+.lead{margin-top:16px;font-size:16px;line-height:1.45;letter-spacing:-.015em}
+
+/* a faixa tem a altura de uma coluna, e o quadrado preenche a última célula */
+.scroll{position:relative;display:flex;align-items:center;height:calc(var(--col) + 1px);margin-top:28px;border-top:2px solid rgba(243,241,236,.36);font-size:15px;letter-spacing:-.015em}
+.scroll__icon{position:absolute;top:-2px;right:-1px;display:grid;place-items:center;width:calc(var(--col) + 1px);height:calc(var(--col) + 1px);background:var(--ink);color:var(--bg);overflow:hidden}
+.scroll__icon svg{animation:nudge 1.6s ease-in-out infinite}
+.scroll__desktop,.pxarrow{display:none}
+/* desktop com mouse: seta feita de quadradinhos (como os pontos e a Geist Pixel); uma onda de brilho desce por ela, de cima para baixo */
+.pxarrow rect{opacity:.22;animation:pxwave 1.5s ease-in-out infinite;animation-delay:calc(var(--r,0) * 120ms)}
+.pxarrow .r0{--r:0}.pxarrow .r1{--r:1}.pxarrow .r2{--r:2}.pxarrow .r3{--r:3}.pxarrow .r4{--r:4}.pxarrow .r5{--r:5}.pxarrow .r6{--r:6}
+@keyframes pxwave{0%,55%,100%{opacity:.22}18%{opacity:1}}
+@media (hover:hover) and (pointer:fine){.scroll__touch,.scroll__icon .arrow{display:none}.scroll__desktop{display:inline}.pxarrow{display:block;width:25px;height:35px}}   /* seta pixel: 25x35 (era 29x41), mesma proporção */
+@media (prefers-reduced-motion:reduce){.pxarrow rect{animation:none;opacity:1}}
+@keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+
+/* itens que só existem em telas maiores */
+.nav,.cta{display:none}
+
+/* ---------- Menu aberto ---------- */
+.menu{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
+/* cortina: o menu e a cópia escura do topo usam o mesmo recorte, então abrem e fecham juntos até o alto da tela */
+.menu,.curtain{visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.menu-open .menu,.menu-open .curtain{visibility:visible;clip-path:inset(0);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s}
+.curtain{position:fixed;inset:0;z-index:31;pointer-events:none}
+.curtain__bar{padding-top:var(--safe-t);border-bottom:2px solid transparent;background:var(--bg);color:var(--ink)}
+.header:has(.toggle:focus-visible)~.curtain .toggle{outline:2px solid var(--accent);outline-offset:4px}
+.menu__in{min-height:100%;display:flex;flex-direction:column;padding-top:calc(var(--hh) + 24px + var(--safe-t));padding-bottom:calc(24px + var(--safe-b))}
+.menu ul{list-style:none;margin:auto 0}
+.menu li{border-bottom:1px solid rgba(243,241,236,.16)}
+.menu li a{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:clamp(30px,9vw,38px);line-height:1.15;letter-spacing:-.05em}
+.menu li a small{font-size:11px;letter-spacing:.04em;color:rgba(243,241,236,.6)}
+.menu li:last-child a{color:var(--brand)}
+.menu__foot{margin-top:24px}
+.menu__item{opacity:0;transform:translateY(28px);transition:opacity .2s,transform .3s}
+.menu-open .menu__item{
+  opacity:1;transform:none;
+  transition:opacity .5s ease,transform .6s cubic-bezier(.22,.8,.24,1);
+  transition-delay:calc(220ms + var(--n) * 65ms);
+}
+
+/* ---------- Sobre ----------
+   Surge no branco quando o Processo termina. A grade do conteúdo tem 6 colunas no celular/tablet e 4 no desktop (da 2ª à 6ª linha-guia).
+   Celular: "(04) Sobre", frase, célula "06 anos" + assinatura, depois "O que faço" e "Trajetória" empilhados.
+   Tablet: título à esquerda e frase à direita; célula à esquerda; assinatura e colunas à direita.
+   Desktop: linha 1 "(04) Sobre"; linha 2 célula + frase (a célula ocupa a 1ª coluna e a frase as outras 3); linha 3 assinatura (1ª coluna), "O que faço" e "Trajetória" (3ª e 4ª colunas, a metade da direita). */
+.about{position:relative;isolation:isolate;background:#fff;color:var(--bg);padding:88px 0 56px}
+.about::before,.pmain::before{ /* as mesmas linhas-guia da Hero, bem discretas */
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - var(--col) * 3);width:calc(var(--col) * 6 + 1px);
+  background:linear-gradient(90deg,rgba(16,15,20,.06) 1px,transparent 1px) 0 0/calc((100% - 1px) / 6) 100%;
+}
+.about::before{ /* as 7 linhas-guia, cada uma desenhada na sua posição (as centrais não dependem de repetição de fundo); um pouco mais fortes: no branco puro, o tom de Projetos quase some */
+  --gl:linear-gradient(rgba(16,15,20,.14),rgba(16,15,20,.14));
+  background:
+    var(--gl) 0 0/1px 100% no-repeat,
+    var(--gl) var(--col) 0/1px 100% no-repeat,
+    var(--gl) calc(var(--col) * 2) 0/1px 100% no-repeat,
+    var(--gl) calc(var(--col) * 3) 0/1px 100% no-repeat,
+    var(--gl) calc(var(--col) * 4) 0/1px 100% no-repeat,
+    var(--gl) calc(var(--col) * 5) 0/1px 100% no-repeat,
+    var(--gl) calc(var(--col) * 6) 0/1px 100% no-repeat;
+}
+.ab{
+  --hfs:min(42px,calc((min(100vw,430px) - var(--pad) * 2) * .11429));
+  position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-areas:"head head head head head head" "quote quote quote quote quote quote" "sig sig sig sig sig sig" "cols cols cols cols cols cols";
+}
+.about .pmeta{line-height:1}
+.about .phead{margin-top:8px;font-size:clamp(30px,8.4vw,38px)}
+.ab__head{grid-area:head}
+.ab__tag{display:none;margin-top:12px;font-size:15px;line-height:1.45;letter-spacing:-.01em;color:#5c5a63;text-wrap:balance}   /* só no tablet (veja abaixo); celular e desktop ficam sem */
+.ab__quote{grid-area:quote;margin-top:14px;font-size:var(--qfs,clamp(30px,8.4vw,38px));line-height:1.15;letter-spacing:-.045em;text-wrap:balance}
+.ab__sig{grid-area:sig;align-self:start;margin-top:18px;line-height:1.35}
+.ab__name{font-size:17px;letter-spacing:-.02em}
+.ab__role{margin-top:2px;font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);-webkit-text-stroke:.012em currentColor}
+.ab__cols{grid-area:cols;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+.ab__col h3{position:relative;padding-bottom:12px;font-size:18px;font-weight:500;letter-spacing:-.035em}
+.ab__col h3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(16,15,20,.18)}
+.ab__col p{margin-top:12px;font-size:14px;line-height:1.45;letter-spacing:-.005em;color:#5c5a63;text-wrap:pretty}
+@media (min-width:700px){
+  .ab__tag{display:block}
+  .about{padding:104px 0 80px}
+  .ab{--hfs:clamp(52px,8.6vw,80px);--qfs:clamp(34px,4.4vw,44px);
+    grid-template-areas:"head head quote quote quote quote" "sig sig cols cols cols cols";align-items:start}
+  .ab__head{padding-right:20px}   /* "(04)" no topo; a frase se alinha com o "S" de Sobre */
+  .about .phead{margin-top:10px;font-size:calc(var(--hfs) * .8)}
+  /* topo do "H" = topo do "S": 23px de "(04)" + espaço, mais a diferença de respiro entre as duas fontes */
+  .ab__quote{margin-top:calc(23px + var(--hfs) * .8 * .2 - var(--qfs) * .225)}
+  .ab__sig{margin-top:48px}
+  .ab__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:48px}
+  .ab__col{padding-right:20px}
+}
+@media (min-width:1024px){
+  .ab{--hfs:max(48px,min(calc(var(--col) * .3),11vh));--qfs:clamp(32px,min(calc(var(--col) * .245),7.4vh),64px);
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-areas:"head head head head" "quote quote quote quote" "sig . c1 c2"}
+  .ab__tag{display:none}
+  .ab__head{padding-right:0}
+  .about .ab__quote{margin-top:calc(26px - var(--qfs) * .12);padding-right:calc(var(--col) * .45)}   /* a frase abre a seção: grande, na 1ª coluna, com o "06" contando dentro dela */
+  .ab__sig{margin-top:36px}
+  .ab__cols{display:contents}
+  .ab__col{margin-top:32px;padding-right:20px}
+  .ab__col:first-child{grid-area:c1}
+  .ab__col:last-child{grid-area:c2}
+  .ab__col h3{font-size:18px;padding-bottom:12px}
+  .ab__col p{margin-top:12px;font-size:14px;line-height:1.5}
+}
+
+/* faixa do rodapé no pé do Sobre: um pedaço do degradê com CTA aparece quando a tela fica branca (some sozinha se o Sobre for mais alto que a tela).
+   Desktop com o rodapé revelado (.has-peek): o fundo é "fixo" na janela e bate com o do rodapé de verdade, parado atrás, então a faixa sobe junto com o branco sem emenda.
+   Celular/tablet: o rodapé vem depois, no fluxo normal; a faixa usa a parte de baixo do mesmo degradê.
+   O texto e o botão somem (com o efeito de texto do site) assim que o Sobre começa a subir (.is-lift) e voltam quando a rolagem volta. A altura (--peek) é definida pelo script. */
+.about__peek{display:none}
+.about.is-live:not(.is-tall) .about__stick{padding-bottom:calc(var(--peek,0px) + 2svh)}
+.about.is-live:not(.is-tall) .about__peek{
+  display:block;position:absolute;left:0;right:0;bottom:-1px;z-index:3;height:calc(var(--peek,0px) + 1px);overflow:hidden;color:var(--ink);border:0;outline:0;
+  clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1) .25s;
+}
+.about.is-live.is-on:not(.is-tall) .about__peek{clip-path:inset(0)}
+.about.is-live.is-lift .about__peek{pointer-events:none}
+.about__peekbg{z-index:auto}
+.about__peekgrid{z-index:auto}
+.about__peekdots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* os mesmos pontos do rodapé, que acompanham o cursor */
+/* desktop com o rodapé revelado: a faixa não tem pontos próprios; mostra uma cópia do canvas do rodapé (a janela inteira, recortada pela faixa), igual ao degradê fixo */
+.about__peekmirror{display:none}
+.about.has-peek .about__peekdots{display:none}
+.about.has-peek .about__peekmirror:not([hidden]){display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.about__peekin{position:relative;height:calc(100% - 1px);display:flex;align-items:center;justify-content:space-between;gap:16px;text-shadow:0 1px 14px rgba(70,10,4,.45)}
+.about__peekt{display:block;font-size:clamp(17px,4.8vw,19px);font-weight:500;line-height:1.12;letter-spacing:-.04em;white-space:nowrap}
+.pk-more{display:none}   /* celular: só "Vamos conversar?" (o texto nunca passa do tamanho da frase "Há 06 anos…") */
+.about__peekb{display:inline-flex;align-items:center;align-self:stretch;gap:16px;font-size:16px;letter-spacing:-.015em}
+.about__peekb > span:first-child{display:none}   /* no celular só o quadrado com a seta */
+.about__peeki{display:grid;place-items:center;width:calc(var(--col) + 1px);height:100%;margin-right:-1px;background:var(--ink);color:var(--bg);text-shadow:none;transition:background-color .3s,color .3s}
+.about__peeki svg{animation:peekbob 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.about__peek:hover .about__peeki{background:var(--word)}
+.about__peek:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+@media (min-width:700px){
+  .about__peekt{font-size:clamp(18px,calc(var(--col) * .095),22px)}
+  .pk-more{display:inline}
+  .pk-q{display:none}
+  .about__peeki{width:40px;height:40px;margin-right:0}   /* tablet/desktop: caixinha de 44px; só o celular usa a coluna inteira */
+  .about__peekb{align-self:auto}
+  .about__peekb > span:first-child{display:inline}
+}
+/* faixa: a mesma animação para aparecer e para sair (só invertida), rápida; as palavras entram/saem em sequência curta */
+.about.is-live .ab-peek .pw,.about.is-live .ab-peek.ab-blk{transition:transform .38s cubic-bezier(.6,0,.2,1),opacity .28s ease;transition-delay:calc(var(--d,0ms) * .35)}
+.about.is-live .ab-peek.ab-in .pw{transition-delay:calc(var(--b,0ms) + var(--d,0ms) * .35)}
+.about.is-live .ab-peek.ab-blk{transition-delay:0s}
+.about.is-live .ab-peek.ab-blk.ab-in{transition-delay:var(--b,0ms)}
+/* celular: o quadrado branco da seta parece o branco do Sobre "descendo" para dentro da faixa escura. Então ele não sobe/desce com fade:
+   entra crescendo de cima para baixo (a partir da borda do branco) e sai recolhendo para cima, de volta para o branco. */
+@media (max-width:699.98px){
+  .about.is-live .about__peekb.ab-blk{opacity:1;transform:none;transition:none}
+  .about.is-live .about__peeki{clip-path:inset(0 0 100% 0);transition:clip-path .38s cubic-bezier(.6,0,.2,1),background-color .3s,color .3s}
+  .about.is-live .ab-in .about__peeki{clip-path:inset(0);transition-delay:var(--b,0ms),0s,0s}
+}
+@keyframes peekbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.about__peek{transition:none!important}.about__peeki svg{animation:none}}
+
+/* Com o Processo animado: o Sobre começa antes do fim dele (ainda invisível). Quando a tela fica branca, o conteúdo já está
+   parado no lugar e surge palavra por palavra (o script liga .is-on no Sobre e .ab-in em cada bloco visível).
+   Se o conteúdo for mais alto que a tela (.is-tall), ele rola normalmente e cada bloco surge ao aparecer. */
+.about.is-live{z-index:2;margin-top:-150svh;min-height:150vh;min-height:150svh;padding:0;background:transparent;pointer-events:none;transition:background-color .25s}
+.about.is-live .about__stick{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hh) + var(--safe-t) + var(--ptop,4px)) 0 4svh}
+.about.is-live.is-tall{min-height:0}
+.about.is-live.is-tall .about__stick{position:static;min-height:0}
+/* as linhas-guia "se desenham" de cima para baixo quando a tela fica branca */
+.about.is-live::before{opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .3s,clip-path 0s .3s}
+.about.is-live.is-on{background:#fff;pointer-events:auto}
+.about.is-live.is-on::before{opacity:1;clip-path:inset(0);transition:opacity .3s,clip-path 1.4s cubic-bezier(.7,0,.2,1) .1s}
+.about.is-live .pl,.about.is-live .pw{
+  opacity:0;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .6s cubic-bezier(.6,0,.3,1);
+}
+.about.is-live .pl,.about.is-live .pw{display:inline-block;transform:translateY(.8em)}
+.about.is-live .ab__col h3::after{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.about.is-live .ab-in .pl,.about.is-live .ab-in .pw{
+  opacity:1;transform:none;transition-delay:calc(var(--b,0ms) + var(--d,0ms));
+}
+.about.is-live .ab-in h3::after{transform:none;transition-delay:var(--b,0ms)}
+/* blocos sem texto para separar (e-mail, botões, campos do Agendar): sobem e acendem na mesma curva do texto */
+.about.is-live .ab-blk{opacity:0;transform:translateY(.8em);transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .6s cubic-bezier(.6,0,.3,1)}
+.about.is-live .ab-blk.ab-in{opacity:1;transform:none;transition-delay:var(--b,0ms)}
+@media (prefers-reduced-motion:reduce){
+  .about.is-live .pl,.about.is-live .pw,.about.is-live .ab__col h3::after{transition-duration:.01ms!important;transition-delay:0s!important}
+  .about.is-live .ab-blk{transition-duration:.01ms!important;transition-delay:0s!important}
+}
+
+/* ---------- Projetos ----------
+   O cabeçalho "(01) Projetos selecionados" rola junto com a página (sem sticky).
+   A capa do projeto ativo fica parada no canto inferior direito e troca sem efeito.
+   Projeto ativo = o item que passou da "linha de ativação" (logo abaixo do cabeçalho travado).
+   No fim, a próxima seção já sobe por baixo da última capa (que pode ficar por cima dela) e a capa sai junto com a rolagem. */
+.projects{
+  --nav:calc(var(--hh) + var(--safe-t));  /* altura do topo fixo do site */
+  --pt:48px; --pb:48px;              /* respiro de cima e de baixo da seção (iguais) */
+  --hgap:20px;                       /* espaço entre o título do cabeçalho e o 1º item da lista */
+  --hfs:min(42px,calc((min(100vw,430px) - var(--pad) * 2) * .11429)); /* tamanho do título da Hero: o cabeçalho usa uma fração dele */
+  --row:100px;                       /* altura de cada item da lista; define também quanto de rolagem cada capa ganha (aumente para rolar mais por projeto) */
+  --tfs-max:30px;                    /* tamanho máximo do título (o JS reduz se o título mais longo não couber) */
+  --ncol:var(--col);                 /* coluna do número: o título começa na 2ª linha-guia, como o texto do Sobre */
+  position:relative;z-index:1;color:var(--bg);
+  scroll-margin-top:var(--nav);      /* ao vir pelo menu, a seção para logo abaixo do topo */
+}
+.pmain{position:relative;isolation:isolate;background:var(--ink);padding:var(--pt) 0 var(--pb)}
+
+/* cabeçalho: "(01)" alinhado à esquerda, como o "(2027)" da Hero, e o título embaixo (rola junto com a página) */
+.phead-wrap{position:relative;padding:14px 0 var(--hgap)}
+.phead-wrap .wrap{position:relative}
+.pmeta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(16,15,20,.5)}
+.phead{margin-top:8px;font-weight:500;font-size:calc(var(--hfs) * .8);line-height:1.1;letter-spacing:-.05em}
+.phead__a{display:block}
+/* "selecionados": duas camadas (Geist escura e Geist Pixel vermelha) que trocam com o efeito da Hero */
+.phot{
+  display:grid;justify-items:start;padding-bottom:.12em;margin-bottom:-.12em;
+  -webkit-mask-image:linear-gradient(transparent .02em,#000 .2em,#000 calc(100% - .2em),transparent calc(100% - .02em));
+          mask-image:linear-gradient(transparent .02em,#000 .2em,#000 calc(100% - .2em),transparent calc(100% - .02em));
+}
+
+.plist{list-style:none}
+.proj{display:flex;align-items:center;min-height:var(--row);border-top:1px solid rgba(16,15,20,.14)}
+.proj:first-child{border-top:0}
+.proj__num{flex:none;width:var(--ncol);font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:12px;letter-spacing:0;color:rgba(16,15,20,.42);-webkit-text-stroke:.012em currentColor}
+
+/* tipo do projeto (embaixo do título no celular; na coluna da direita no desktop) e imagem do próprio item (só celular/tablet) */
+.proj__type{font-size:13px;line-height:1.3;letter-spacing:-.01em;color:rgba(16,15,20,.55);transition:color .2s}
+.proj__img{display:none}
+
+/* título em Geist; a camada Geist Pixel fica escondida e só serve para o script medir o tamanho do título (não mexer: mantém o tamanho atual) */
+.proj__title{
+  display:grid;align-items:baseline;justify-items:start;min-width:0;
+  font-size:var(--tfs,26px);font-weight:500;line-height:1.2;letter-spacing:-.05em;
+}
+.ptl{--travel:1.3em;--speed:560ms;grid-area:1/1;width:max-content;white-space:nowrap}
+.ptl--hot{color:var(--brand);font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:.96em;letter-spacing:-.035em;-webkit-text-stroke:.01em currentColor}
+.proj .ptl--hot{visibility:hidden}
+/* letras com efeito: só o "selecionados" do cabeçalho */
+.pc{
+  display:inline-block;white-space:pre;opacity:0;transform:translateY(var(--travel));
+  transition:transform var(--speed) cubic-bezier(.7,0,.2,1),opacity var(--speed) cubic-bezier(.6,0,.3,1);
+  transition-delay:var(--d,0ms);
+}
+.ptl--hot .pc--space{margin:0 -.05em}
+.ptl.is-in .pc{opacity:1;transform:translateY(0)}
+.ptl.is-out .pc{
+  opacity:0;transform:translateY(calc(var(--travel) * -1));
+  transition:transform var(--speed) cubic-bezier(.7,0,.2,1),opacity calc(var(--speed) * .65) cubic-bezier(.4,0,.4,1);
+  transition-delay:var(--d,0ms);
+}
+
+
+@media (prefers-reduced-motion:reduce){
+  .pc{transition-duration:.01ms!important;transition-delay:0s!important}
+}
+
+/* ---------- Serviços (palco interativo; antes "Processo") ----------
+   Sem JavaScript: lista simples. Com JavaScript (.is-live): a seção tem várias telas de altura e o palco (.proc__pin) fica fixo;
+   a rolagem gira a roda de pontos, troca as etapas e, no fim, os pontos tomam a tela até ficar tudo branco (a cor do Sobre).
+   Os tempos de cada fase ficam no começo do script (Processo), e --len abaixo é a rolagem total em alturas de tela. */
+.proc{
+  --len:5.8;   /* o script recalcula este valor conforme o número de serviços */
+  --ptfs:clamp(26px,7.4vw,34px);   /* tamanho do título de cada etapa e do texto final */
+  --pbfs:14px;                     /* texto de apoio */
+  --tcols:4;                       /* colunas que o texto ocupa, a partir da linha-guia do meio (celular: da 3ª linha-guia até a borda) */
+  position:relative;z-index:1;background:var(--bg);color:var(--ink);
+}
+.proc{--hfs:min(42px,calc((min(100vw,430px) - var(--pad) * 2) * .11429)) }
+@media (min-width:700px){.proc{--hfs:clamp(52px,8.6vw,80px)}}
+@media (min-width:1024px){.proc{--hfs:max(48px,min(calc(var(--col) * .3),11vh))}}
+.proc__pin{position:relative;isolation:isolate;overflow:hidden;padding:96px 0}
+.proc__grid{ /* mesmas linhas-guia da Hero */
+  position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(50% - var(--col) * 3);width:calc(var(--col) * 6 + 1px);
+  background:linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px) 0 0/calc((100% - 1px) / 6) 100%;
+}
+.proc__dots{display:none;position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.proc__text{display:grid;margin-left:calc(var(--col) * 2);text-shadow:0 1px 14px rgba(70,10,4,.5)}
+.psteps{display:contents;list-style:none}
+.pstep{grid-area:1/1;list-style:none;margin-bottom:56px}
+.proc .pmeta{color:rgba(243,241,236,.66);line-height:1}
+.pmeta+.ptitle{margin-top:10px}
+.ptitle{font-size:var(--ptfs);font-weight:500;line-height:1.1;letter-spacing:-.05em;text-wrap:balance}
+.ppix{font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:.96em;letter-spacing:-.035em;color:var(--word);-webkit-text-stroke:.01em currentColor}
+.plabel{margin-bottom:16px;font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:12px;letter-spacing:.06em;line-height:1;text-transform:uppercase;color:rgba(243,241,236,.82);-webkit-text-stroke:.012em currentColor}
+.psq{display:inline-block;width:6px;height:6px;margin-right:10px;background:var(--word);vertical-align:.1em}
+.ptitle+.pbody{margin-top:16px}
+.phead+.pintro__sub{margin-top:16px;text-wrap:pretty}
+.pbody{text-wrap:pretty}
+.pbody+.pdlab{margin-top:20px}
+.pdlab{font-family:"Geist Pixel","Geist",monospace;font-size:12px;letter-spacing:.06em;line-height:1;text-transform:uppercase;color:rgba(243,241,236,.82)}
+.pdlab+.pdeliv{margin-top:12px}
+.pdeliv{list-style:none;display:grid;gap:6px}
+.pdeliv li{display:block}
+.pdp{color:var(--word);font-family:"Geist Pixel","Geist",monospace}
+.pbody{font-size:var(--pbfs);line-height:1.5;letter-spacing:-.01em;color:rgba(243,241,236,.9)}
+.pfinal{font-size:var(--ptfs);font-weight:500;line-height:1.14;letter-spacing:-.045em;text-wrap:pretty}
+.pfinal em{font-family:"Geist Pixel","Geist",monospace;font-style:normal;font-weight:400;letter-spacing:-.035em;color:var(--word);-webkit-text-stroke:.01em currentColor}
+.pword{display:inline-block;white-space:nowrap}
+.pnb{white-space:nowrap}   /* "vez do seu negócio." nunca se separa: sem palavra solta no fim */
+/* Grupos que não se separam, por tamanho de tela (quebras de linha do texto de Serviços):
+   .nb sempre · .nb7 tablet e desktop (>= 700px) · .nbd desktop (>= 1280px) · .nbx desktop largo (>= 1700px)
+   .nbm celular (< 700px) · .nbw celular largo (430 a 699px) · .nbs celular estreito (< 430px) */
+.nb{white-space:nowrap}
+@media (min-width:700px){.nb7{white-space:nowrap}}
+@media (min-width:1280px){.nbd{white-space:nowrap}}
+@media (min-width:1700px){.nbx{white-space:nowrap}}   /* telas largas: a 2ª linha inteira desce junto */
+@media (max-width:699.98px){
+  .nbm{white-space:nowrap}
+  .pdeliv li.mw{text-wrap:wrap}   /* sem o ajuste "pretty", que empurrava palavras para a 2ª linha e deixava buraco na 1ª */
+}
+@media (min-width:430px) and (max-width:699.98px){
+  .nbw{white-space:nowrap}
+  .pintro__sub{letter-spacing:-.016em}   /* 0,75px a menos por linha: "faço pela sua marca e o que você recebe" passa a caber na 2ª linha */
+}
+@media (max-width:429.98px){.nbs{white-space:nowrap}}
+
+.proc.is-live{height:calc((var(--len) + 1) * 100vh);height:calc((var(--len) + 1) * 100svh)}
+.proc.is-live .proc__pin{position:sticky;top:0;height:100vh;height:100svh;padding:0}
+.proc.is-live .proc__dots{display:block}
+.proc.is-live .proc__in{height:100%;display:flex;align-items:center;padding-top:40px}
+.proc.is-live .proc__text{width:100%;align-items:center}
+.proc.is-live .pstep{margin:0;align-self:center;user-select:none;-webkit-user-select:none}
+/* letras e palavras: o mesmo efeito da Hero (sobem com atraso em onda; a que sai sobe e apaga).
+   --ps (0.35 a 1) é a escala de tempo: o script a reduz quando a rolagem é rápida, então o texto troca mais depressa. */
+.proc.is-live .pl,.proc.is-live .pw{
+  --tr:1.1em;
+  opacity:0;transform:translateY(var(--tr));
+  transition:transform calc(.5s * var(--ps,1)) cubic-bezier(.7,0,.2,1),opacity calc(.5s * var(--ps,1)) cubic-bezier(.6,0,.3,1);
+  transition-delay:calc(var(--d,0ms) * .6 * var(--ps,1));
+}
+.proc.is-live .pw{--tr:.8em}
+.proc.is-live .pstep.is-in .pl,.proc.is-live .pstep.is-in .pw{opacity:1;transform:none}
+.proc.is-live .pstep.is-out .pl,.proc.is-live .pstep.is-out .pw{
+  opacity:0;transform:translateY(calc(var(--tr) * -1));
+  transition:transform calc(.5s * var(--ps,1)) cubic-bezier(.7,0,.2,1),opacity calc(.32s * var(--ps,1)) cubic-bezier(.4,0,.4,1);
+  transition-delay:calc(var(--d,0ms) * .6 * var(--ps,1));
+}
+/* rolando para cima o efeito é o inverso: o que sai DESCE (e o que volta entra de cima, partindo da posição .is-out) */
+.proc.is-live .pstep.is-down .pl,.proc.is-live .pstep.is-down .pw{
+  opacity:0;transform:translateY(var(--tr));
+  transition:transform calc(.5s * var(--ps,1)) cubic-bezier(.7,0,.2,1),opacity calc(.32s * var(--ps,1)) cubic-bezier(.4,0,.4,1);
+  transition-delay:calc(var(--d,0ms) * .6 * var(--ps,1));
+}
+/* texto final: cada palavra acende conforme a rolagem (o script define --a de 0 a 1) */
+.proc.is-live .pfinal .pg{display:inline-block;opacity:calc(.28 + .72 * var(--a,0))}
+@media (prefers-reduced-motion:reduce){
+  .proc.is-live .pl,.proc.is-live .pw{transition-duration:.01ms!important;transition-delay:0s!important}
+}
+@media (min-width:700px){
+  .proc{--ptfs:clamp(34px,calc(var(--col) * .26),52px);--pbfs:clamp(14px,calc(var(--col) * .075),17px);--tcols:3}
+  .proc__text{margin-left:calc(var(--col) * 3);width:calc(var(--col) * var(--tcols))}
+  .proc.is-live .proc__text{width:calc(var(--col) * var(--tcols))}
+  .plabel{font-size:13px}
+}
+@media (min-width:1024px){
+  .proc{--ptfs:clamp(36px,calc(var(--col) * .2),54px);--tcols:2}
+  .proc__text{margin-left:calc(var(--col) * 2)}
+}
+
+/* ================= Telas maiores (Hero, topo e menu) =================
+   < 700px      celular (acima)
+   700–1023px   tablet: conteúdo usa as 6 colunas
+   >= 1024px    desktop: conteúdo vai da 2ª linha-guia à 2ª linha-guia
+   >= 1024px    links na horizontal no topo, sem menu hambúrguer
+   >= 1280px    texto de apoio e botão ao lado do título
+   >= 1480px    esse bloco começa exatamente na 5ª linha                     */
+@media (min-width:700px){
+  html{scrollbar-gutter:stable}
+  .header,.curtain,.hero,.menu,.projects,.proc,.about,.foot{--pad:40px;--col:calc((min(100vw,2200px) - var(--pad) * 2) / 6);--inset:0px}
+  .header .wrap,.curtain .wrap,.hero .wrap,.menu .wrap,.projects .wrap,.proc .wrap,.about .wrap,.foot .wrap{max-width:none;padding-left:calc(50% - var(--col) * 3 + var(--inset));padding-right:calc(50% - var(--col) * 3 + var(--inset))}
+  .logo{font-size:18px}
+  .meta{margin-top:32px;font-size:13px}
+  .title{font-size:clamp(52px,8.6vw,80px)}
+  .lead{margin-top:22px;font-size:18px}
+  .cta{display:inline-flex;align-items:center;gap:22px;height:56px;margin-top:28px;padding:0 7px 0 23px;border:1px solid transparent;position:relative;z-index:0;overflow:hidden;background:var(--ink);color:var(--bg);font-size:16px;letter-spacing:-.015em;white-space:nowrap;text-shadow:none;transition:color .3s,border-color .3s}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);translate:0 101%;transition:translate .35s cubic-bezier(.7,0,.2,1)}   /* no hover o fundo escuro sobe, como nos botões do Contato */
+  .cta__icon{display:grid;place-items:center;width:40px;height:40px;background:var(--bg);color:var(--ink);transition:background .3s,color .3s}
+  .cta__icon svg{transition:transform .35s cubic-bezier(.7,0,.2,1)}
+  .cta:hover .cta__icon svg{transform:translateX(3px)}
+  @media (hover:hover) and (pointer:fine){
+    .cta:hover,.cta:focus-visible{color:var(--ink);border-color:var(--bg)}
+    .cta:hover::before,.cta:focus-visible::before{translate:0 0}
+    .cta:hover .cta__icon,.cta:focus-visible .cta__icon{background:var(--ink);color:var(--bg)}
+  }
+  .scroll{--sq:72px;height:calc(var(--sq) + 1px);margin-top:48px}
+  .scroll__icon{width:calc(var(--sq) + 1px);height:calc(var(--sq) + 1px)}
+}
+@media (min-width:1024px){
+  .header,.curtain,.hero,.menu,.projects,.proc,.about,.foot{--pad:32px;--inset:var(--col)}
+  .title{font-size:max(48px,min(calc(var(--col) * .3),11vh))}
+  .lead{font-size:16px;max-width:420px;text-wrap:balance}
+  .lead span{display:inline;white-space:normal}
+  .lead .lead__s{display:none}   /* "sempre" só aparece no mobile */
+}
+@media (min-width:1280px){
+  .hero__content{display:grid;grid-template-columns:minmax(0,1fr) var(--aside,336px);align-items:end}   /* bloco do texto + botão mais largo (era 280px): a frase fecha em 3 linhas e ainda sobra um respiro até a linha da direita */
+  .hero__aside{padding-bottom:.9vh}
+  .cta{display:flex;justify-content:space-between}   /* o botão ocupa a largura do bloco: fecha na mesma linha-guia do quadrado do "Role para ver mais" */
+  .lead{margin-top:0}
+  .scroll{grid-column:1/-1}
+}
+@media (min-width:1864px){
+  .hero__content{--aside:var(--col)}   /* telas largas: a coluna da direita já passa de 300px e volta a coincidir exatamente com a 4ª coluna-guia */
+  .hero__content{grid-template-columns:calc(var(--col) * 3) var(--col)}
+}
+@media (min-width:1024px){
+  .nav{display:flex;gap:clamp(22px,2.2vw,36px);font-size:15px;letter-spacing:-.02em}
+  .nav a{line-height:44px;height:44px;white-space:nowrap;transition:opacity .2s}
+  .nav a:hover{opacity:.6}
+  .nav sup{position:relative;top:-.6em;margin-left:.25em;font-size:.66em;line-height:0;vertical-align:baseline;opacity:.6}
+  .nav .nav__cta{color:var(--brand)}
+  .nav .nav__cta sup{opacity:.85}
+  .toggle,.menu,.curtain{display:none}
+  .hright{gap:clamp(22px,2.2vw,36px)}
+  .lang{font-size:15px}
+}
+
+/* ---------- Projetos: telas maiores ----------
+   A capa fica no canto inferior direito; a lista ocupa o resto e os títulos se ajustam para não encostar nela. */
+@media (min-width:700px){
+  .projects{
+    --pt:88px; --pb:88px; --hgap:32px;
+    --hfs:clamp(52px,8.6vw,80px);
+    --row:148px; --tfs-max:56px;
+    --ncol:clamp(48px,calc(var(--col) * .45),96px);
+  }
+  .proj__num{font-size:13px}
+  .pmeta{font-size:13px}
+  .phead-wrap{padding-top:20px}
+  .phead{margin-top:10px}
+  .phead__a{display:inline}            /* numa linha só: "Projetos selecionados" */
+  .phot{display:inline-grid}
+}
+@media (min-width:1024px){
+  .projects{--hfs:max(48px,min(calc(var(--col) * .3),11vh))}
+  .phot{display:none}   /* teste no desktop: o cabeçalho fica só "Projetos" */
+}
+
+/* link do projeto: cobre o item inteiro (no desktop, a mesma área do hover, de uma linha-guia externa à outra) */
+.proj{position:relative}
+.proj__link{position:absolute;inset:0;z-index:2}
+.proj__link:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+@media (min-width:1024px){
+  .proj__link{left:calc(var(--col) * -1);right:calc(var(--col) * -1)}
+  .proj:first-child .proj__link{top:-24px}
+  .proj:last-child .proj__link{bottom:-24px}
+}
+
+/* ---------- Projetos: item "Tem um projeto em mente?" ---------- */
+.pcta{
+  position:relative;display:flex;align-items:center;margin-top:24px;height:76px;
+  background:var(--brand);color:#fff;
+}
+.pcta__plus{flex:none;width:var(--ncol);padding-left:16px;font-size:18px;line-height:1}
+.pcta__text{font-size:calc(var(--tfs,26px) * .66);font-weight:500;letter-spacing:-.05em;white-space:nowrap}
+.pcta__arrow{position:absolute;right:16px;top:50%;margin-top:-7px}
+
+/* ---------- Projetos: seguidores do cursor (medidas e efeitos do site anterior) ---------- */
+.pv,.ptag{position:fixed;left:0;top:0;pointer-events:none;display:none;will-change:transform}
+.pv{
+  z-index:50;width:min(34vw,380px);height:min(24vw,260px);background:#d9d7d0 center/cover no-repeat;
+  opacity:0;transition:opacity .25s;border-radius:2px;box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+.pv.post{width:min(25vw,260px);height:min(31.25vw,325px)}
+.pv.on{opacity:1}
+.ptag{
+  z-index:100;padding:9px 14px;border-radius:2px;background:#0c0b0e;color:#fff;white-space:nowrap;
+  font-family:"Geist Pixel","Geist",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;
+  opacity:0;transition:opacity .25s;
+}
+.ptag.on{opacity:1}
+
+/* ---------- Projetos: celular e tablet (< 1024px) ----------
+   Cada item mostra tudo junto: número + título, tipo embaixo do título e a imagem na largura toda da grade
+   (da linha-guia da esquerda até a da direita). Sem capa que segue o cursor. */
+@media (max-width:1023px){
+  .proj{display:grid;grid-template-columns:var(--ncol) minmax(0,1fr);align-items:center;min-height:0;padding:28px 0 32px}
+  .proj__num{grid-column:1;grid-row:1}
+  .proj__title{grid-column:2;grid-row:1}
+  .proj__type{grid-column:2;grid-row:2;margin-top:6px}
+  .proj__img{display:block;grid-column:1/-1;grid-row:3;align-self:start;margin-top:22px;aspect-ratio:var(--r);overflow:hidden}
+  .proj__img img{display:block;width:100%;height:100%;object-fit:cover}
+  .proj__arrow{display:none}
+  .proj:last-child{border-bottom:1px solid rgba(16,15,20,.14)}   /* linha antes do "Tem um projeto em mente?", como entre os outros itens */
+  .pcta{margin-top:28px}                                          /* mesmo espaço que há entre uma linha e o conteúdo de cada item */
+}
+@media (max-width:699px){
+  .projects{--pb:44px}   /* o branco embaixo do botão = o respiro de cima de "(02) Serviços" */
+}
+
+/* ---------- Projetos: desktop (>= 1024px) ----------
+   Capa e etiqueta seguem o cursor (só com mouse). O número fica em cima do título e os dois começam na mesma linha-guia
+   do "Projetos selecionados". O tipo fica 1 coluna antes da borda direita do conteúdo e a seta na borda direita. */
+@media (min-width:1024px){
+  .projects{--pp:calc(var(--col) + 24px);--ncol:var(--col);--tfs-max:44px;--row:128px;--numh:22px;--pb:64px}   /* --pp: reserva à direita (os títulos não chegam na coluna do tipo); --row: altura de cada item; --numh: número + respiro */
+  .proj{position:relative;flex-direction:column;align-items:flex-start;justify-content:center;cursor:default;padding-right:var(--pp)}   /* as linhas horizontais vão de ponta a ponta; o respiro fica dentro do item */
+  .proj__type{
+    position:absolute;top:calc(50% + var(--numh) / 2);transform:translateY(-50%);   /* centralizado com o título, não com o item */
+    left:calc(100% - var(--col));
+    width:calc(var(--col) - 44px);font-size:14px;text-wrap:balance;
+  }
+  .proj__arrow{position:absolute;right:0;top:calc(50% + var(--numh) / 2);margin-top:-7px;display:block;line-height:0;transition:color .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+  .proj__title{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+  .proj__num{margin-bottom:9px;line-height:1;transition:color .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+  .proj.is-active .proj__num,.proj.is-active .proj__title{translate:20px 0}   /* número e título dão um passo (sutil) para a direita; a seta fica parada */
+  .proj.is-active .proj__num{color:var(--brand)}
+  .proj.is-active .proj__arrow{color:var(--brand)}   /* e ela fica vermelha. Para o título também: .proj.is-active .proj__title{color:var(--brand)} */
+  .proj__title{transition:translate .3s cubic-bezier(.2,.8,.2,1),color .25s}
+  /* área de hover: vai de uma linha-guia externa à outra (1 coluna para cada lado do conteúdo, que nunca passa da margem da página) e,
+     no 1º e no último item, tem uma folga de 24px para cima/para baixo (nas pontas não há vizinho para "segurar" a capa) */
+  .proj::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--col) * -1);right:calc(var(--col) * -1)}
+  .proj:first-child::before{top:-24px}
+  .proj:last-child::before{bottom:-24px}
+  .pcta{height:calc(var(--row) * 1.15);margin-top:22px;cursor:pointer}   /* o topo do retângulo vermelho faz o papel da linha divisória */
+  .pcta__plus{width:auto;padding-left:30px;margin-right:30px;font-size:20px}   /* o texto fica à mesma distância do "+" que o "+" está da borda */
+  .pcta__text{font-size:var(--tfs,56px)}
+  .pcta__plus,.pcta__text{translate:0 -2px}   /* ajuste ótico: sobe o conteúdo um tiquinho */
+  .pcta__arrow{right:32px;margin-top:-9px}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .pv,.ptag{display:block}
+}
+
+
+/* ---------- Agendar (dentro do rodapé) ----------
+   Faz parte do rodapé escuro: mesmo fundo, linhas-guia e pontos da Hero. Celular: tudo empilhado. Tablet e desktop: duas metades, e o formulário
+   começa na linha-guia do meio, como a lista de Serviços. */
+.foot__agendar{
+  --k:3;                                         /* colunas de cada metade (3 no tablet, 2 no desktop) */
+  --lw:calc(min(100vw,430px) - var(--pad) * 2);  /* largura da coluna do texto, para o e-mail caber sempre numa linha */
+  --hfs:min(42px,calc((min(100vw,430px) - var(--pad) * 2) * .11429));
+  --err:#ff8f7d;
+  position:relative;text-shadow:none;
+}
+.foot__agendar .pmeta{line-height:1;color:rgba(243,241,236,.66)}
+.foot__agendar .phead{margin-top:8px;font-size:clamp(30px,8.4vw,38px);color:var(--ink)}
+.contact__lead{margin-top:12px;max-width:34ch;font-size:15px;line-height:1.45;letter-spacing:-.01em;color:rgba(243,241,236,.78);text-wrap:balance}
+.cmail{
+  display:inline-block;margin-top:28px;font-size:min(44px,calc(var(--lw) / 13.6));font-weight:500;line-height:1.1;letter-spacing:-.045em;
+  white-space:nowrap;transition:color .25s;
+}
+.cmail:hover{color:var(--word)}
+.csoc{display:flex;gap:10px;margin-top:20px}
+.cbtn{
+  position:relative;z-index:0;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;
+  border:1px solid rgba(243,241,236,.4);font-size:16px;letter-spacing:-.015em;transition:color .3s,border-color .3s;
+}
+.cbtn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);translate:0 101%;transition:translate .35s cubic-bezier(.7,0,.2,1)}
+.cbtn--sq{width:56px}
+.cbtn--wide{gap:6px;padding:0 22px}
+.cbtn--wide svg{translate:0 2px}   /* a seta fica um pouco mais baixa e colada ao texto */
+.cbtn svg{transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.cbtn--wide:hover svg{transform:translate(2px,-2px)}
+.cbtn--in:hover svg{transform:rotate(-8deg) scale(1.06)}   /* só o LinkedIn dá a inclinadinha (bem leve) */
+.cbtn:hover{color:var(--bg);border-color:var(--ink)}
+.cbtn:hover::before{translate:0 0}
+
+/* formulário */
+.contact__form{margin-top:44px}
+.cform{display:grid;gap:28px}
+.cfield{position:relative;min-width:0;border:0}
+.cfield label,.cfield legend{display:block;padding:0;margin-bottom:0;font-size:13px;letter-spacing:-.005em;color:rgba(243,241,236,.66);transition:color .25s}
+.cfield input,.cfield textarea{
+  width:100%;display:block;height:40px;padding:6px 0 10px;border:0;border-bottom:1px solid rgba(243,241,236,.34);border-radius:0;background:transparent;line-height:24px;-webkit-appearance:none;appearance:none;
+  font:inherit;font-size:18px;letter-spacing:-.02em;color:var(--ink);transition:border-color .25s;text-shadow:none;
+}
+.cfield textarea{height:auto;resize:none;overflow-y:auto;min-height:0;max-height:132px;line-height:1.4}   /* 2 linhas por padrão; cresce até 4 e depois rola dentro do campo (assim o rodapé nunca passa da altura da tela) */
+.cpair{display:grid;gap:28px}
+.cfield input:hover,.cfield textarea:hover{border-bottom-color:rgba(243,241,236,.7)}
+.cfield input:focus,.cfield textarea:focus{outline:0;border-bottom-color:var(--word);box-shadow:0 1px 0 var(--word)}
+.cfield:focus-within > label,.cfield:focus-within > legend{color:var(--word)}
+.cfield .is-bad{border-bottom-color:var(--err)}
+.cfield input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #17141a inset;-webkit-text-fill-color:var(--ink)}
+.cserv{padding:0;margin:0;min-inline-size:0}
+.cserv__hint{margin-top:12px;font-size:13px;line-height:1.4;color:rgba(243,241,236,.6)}
+.cform__trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cmsgrow{display:grid;gap:16px}
+@media (min-width:700px){.cmsgrow{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}}   /* o botão fica ao lado do campo, alinhado à linha de baixo */
+.cform__foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:-4px}
+.cform__foot:has(.cform__msg:empty){display:none}
+.cform__msg{flex:1;min-width:180px;font-size:14px;line-height:1.4;color:rgba(243,241,236,.78)}
+.cform__msg.is-err{color:var(--err)}
+.cform.is-done .cpair,.cform.is-done .cfield,.cform.is-done .cmsgrow,.cform.is-done .cform__trap,.cform.is-done .csend{display:none}
+.cform.is-done .cform__foot{margin:0}
+.cform.is-done .cform__msg{display:grid;gap:10px;min-width:0;font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.cdone{font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:clamp(26px,7.4vw,36px);line-height:1;letter-spacing:-.03em;color:var(--word);-webkit-text-stroke:.01em currentColor}
+.cdone__sub{font-size:16px;line-height:1.4;letter-spacing:-.015em;color:rgba(243,241,236,.78)}
+
+.cserv__toggle,.cserv__apply{display:none}
+/* serviços: quadradinhos que se marcam (até 3; com 3 marcados os outros travam; "Ainda não sei" destrava tudo) */
+.cchips{display:grid;gap:8px;margin-top:12px}
+.crow{display:flex;flex-wrap:wrap;gap:8px}   /* 1ª linha: Identidade, Perfil, Redes sociais, Sites · 2ª: Vídeos, Impressos, Ainda não sei */
+.cchip{position:relative;display:block}
+.cfield .cchip input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;border:0;box-shadow:none;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none}
+.cfield .cchip input:disabled{cursor:not-allowed}
+.cchip__b{
+  position:relative;z-index:0;overflow:hidden;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;
+  border:1px solid rgba(243,241,236,.62);background:transparent;font-size:15px;letter-spacing:-.015em;white-space:nowrap;
+  transition:color .3s,border-color .3s,background-color .3s,opacity .3s;
+}
+.cchip__b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);translate:0 101%;transition:translate .35s cubic-bezier(.7,0,.2,1)}
+.cchip__b::after{content:"";display:none;width:6px;height:6px;margin-left:2px;background:var(--brand)}   /* o quadradinho marca a escolha */
+.cchip:hover input:not(:disabled):not(:checked) + .cchip__b{color:var(--bg);border-color:var(--ink)}
+.cchip:hover input:not(:disabled):not(:checked) + .cchip__b::before{translate:0 0}
+.cchip input:checked + .cchip__b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cchip input:checked + .cchip__b::after{display:block}
+.cchip input:disabled:not(:checked) + .cchip__b{opacity:.5}
+.cchip input:focus-visible + .cchip__b{outline:2px solid var(--word);outline-offset:3px}
+.cchips.is-bad .cchip__b{border-color:var(--err)}
+
+/* enviar: o mesmo botão da Hero */
+.csend{
+  position:relative;z-index:0;overflow:hidden;display:inline-flex;align-items:center;gap:22px;height:56px;padding:0 7px 0 23px;border:1px solid transparent;background:var(--ink);color:var(--bg);font-size:16px;letter-spacing:-.015em;text-shadow:none;transition:color .3s,border-color .3s;
+}
+.csend::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);translate:0 101%;transition:translate .35s cubic-bezier(.7,0,.2,1)}   /* o fundo escuro sobe ao passar o mouse e desce ao sair (igual aos botões do Contato) */
+@media (hover:hover) and (pointer:fine){
+  .csend:hover:not(:disabled),.csend:focus-visible{color:var(--ink);border-color:var(--bg)}
+  .csend:hover:not(:disabled)::before,.csend:focus-visible::before{translate:0 0}
+  .csend:hover:not(:disabled) .csend__icon,.csend:focus-visible .csend__icon{background:var(--ink);color:var(--bg)}
+}
+.csend:disabled{opacity:.6;cursor:progress}
+.csend__icon{display:grid;place-items:center;width:40px;height:40px;background:var(--bg);color:var(--ink);transition:background .3s,color .3s}
+.csend__icon svg{transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.csend:hover:not(:disabled) .csend__icon svg,.csend:focus-visible .csend__icon svg{transform:translateX(3px)}
+
+
+@media (max-width:699px){
+  .csend{width:100%;justify-content:space-between}   /* a seta fica na ponta direita, não no meio */
+  /* serviços: um campo que abre a lista (até 3) com "Aplicar", em vez de 7 quadradinhos ocupando a tela */
+  .cserv__toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:0;padding:6px 0 10px;border:0;border-bottom:1px solid rgba(243,241,236,.34);border-radius:0;background:transparent;
+    font:inherit;font-size:18px;line-height:24px;letter-spacing:-.02em;text-align:left;color:rgba(243,241,236,.66);cursor:pointer;
+  }
+  .cserv__toggle.has-val{color:var(--ink)}
+  .cserv__sum{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cserv__plus{flex:none;display:grid;place-items:center;width:24px;height:24px;color:var(--ink);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+  .cserv.is-open .cserv__plus{transform:rotate(45deg)}
+  .cserv:has(.cchips.is-bad) .cserv__toggle{border-bottom-color:var(--err)}
+  .cserv .cchips,.cserv .cserv__hint,.cserv .cserv__apply{display:none}
+  .cserv.is-open .cchips{display:grid;gap:6px;margin-top:12px}
+  .cserv.is-open .crow{display:grid;gap:6px}
+  .cserv.is-open .cchip__b{height:44px;width:100%}
+  .cserv.is-open .cserv__hint{display:block}
+  .cserv.is-open .cserv__apply{display:inline-flex}
+  .cserv__apply{margin-top:12px;height:44px;padding:0 20px;align-items:center;border:1px solid rgba(243,241,236,.4);background:transparent;font:inherit;font-size:16px;letter-spacing:-.015em;color:var(--ink);cursor:pointer}
+  /* a borda esquerda de cada botão cai numa linha-guia: LinkedIn na 1ª, Instagram na 2ª e WhatsApp na 3ª (com 10px de vão entre eles) */
+  .csoc .cbtn{height:48px}
+  .csoc .cbtn--sq{width:calc(var(--col) - 10px)}
+}
+@media (min-width:700px){
+  .foot__agendar{--lw:calc(var(--col) * var(--k) - 24px);--hfs:clamp(52px,8.6vw,80px)}
+  .contact__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .foot__agendar .phead{margin-top:10px;font-size:calc(var(--hfs) * .8)}
+  .contact__head{padding-right:24px}
+  .contact__lead{font-size:16px}
+  .contact__form{margin-top:calc(23px + var(--hfs) * .8 * .17)}   /* o 1º campo alinha com o topo de "Agendar", como a lista de Serviços */
+}
+@media (min-width:1024px){
+  /* desktop: o rodapé inteiro cabe numa tela, então o conjunto fica mais compacto */
+  .foot__agendar{--k:2;--hfs:max(48px,min(calc(var(--col) * .3),11vh))}
+  .contact__lead{display:none}
+  .cmail{margin-top:18px;font-size:min(38px,calc(var(--lw) / 15))}
+  .csoc{margin-top:14px}
+  .cbtn{height:48px}
+  .cbtn--sq{width:48px}
+  .contact__form{margin-top:calc(21.4px + var(--hfs) * .8 * .17)}
+  .cform{gap:16px}
+  .cpair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}   /* o E-mail começa na linha-guia do meio da coluna */
+  .cpair .cfield:first-child{margin-right:20px}
+  .cchips{gap:6px;margin-top:8px}
+  .crow{gap:6px}
+  .cchip__b{height:36px;padding:0 11px;gap:6px;font-size:13px}
+  .cchip__b svg{width:16px;height:16px}
+  .cserv__hint{margin-top:8px}
+  .cform__foot{margin-top:0}
+  .csend{height:48px;padding:0 7px 0 19px;gap:18px}
+  .csend__icon{width:32px;height:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cbtn::before,.cbtn svg,.csend::before,.csend__icon,.csend__icon svg,.cta::before,.cta__icon,.cta__icon svg,.cchip__b,.cchip__b::before{transition:none}
+}
+
+/* aviso "E-mail copiado": retângulo escuro colado no pé da tela, sobe, fica um instante e desce (desktop e celular) */
+.toast{
+  position:fixed;left:50%;bottom:calc(30px + var(--safe-b));z-index:120;translate:-50% 20px;padding:10px 16px;border-radius:2px;
+  background:#0c0b0e;color:#fff;font-family:"Geist Pixel","Geist",monospace;font-size:12px;letter-spacing:.06em;line-height:1.4;text-transform:uppercase;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;
+}
+.toast.on{opacity:1;translate:-50% 0}
+
+
+/* ---------- Rodapé ----------
+   Mesmo fundo quente, linhas-guia e pontos da Hero. Celular: tudo empilhado nas 6 colunas. Tablet: marca em cima e 3 colunas embaixo.
+   Desktop: o conteúdo ocupa as 4 colunas do meio, cada bloco começando numa linha-guia.
+   .foot--full (página inicial): traz o Agendar embutido e, no desktop, é revelado por baixo do Sobre (.is-reveal, ligado pelo script quando ele cabe numa tela).
+   Sem .foot--full (páginas de projeto): rodapé padrão, sem o Agendar. */
+.foot{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);padding:72px 0 0;text-shadow:0 1px 14px rgba(70,10,4,.45)}
+.foot__in{position:relative;flex:1;display:flex;flex-direction:column}   /* position:relative: o script usa "top" para o paralaxe do celular */
+.foot__fill{display:none}
+.foot__agendar{padding-bottom:52px}
+.foot__top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 0;   /* sem vão: a 2ª coluna começa na linha-guia do meio */
+  grid-template-areas:"brand brand" "links social" "contact contact"}
+.foot--full .foot__top{grid-template-areas:"brand brand" "links social";padding-top:40px;border-top:1px solid rgba(243,241,236,.22)}
+.foot--full .foot__contact{display:none}
+.foot__brand{grid-area:brand}
+.foot__links{grid-area:links}.foot__social{grid-area:social}.foot__contact{grid-area:contact}
+.foot__logo{font-size:clamp(34px,10vw,44px);font-weight:500;line-height:1;letter-spacing:-.05em}
+/* rodapé da página inicial (com o Agendar): a marca é discreta, para não competir com o título "Agendar" (nas páginas de projeto, sem .foot--full, ela segue grande) */
+.foot--full .foot__logo{font-size:26px}
+@media (min-width:700px){.foot--full .foot__logo{font-size:30px}}
+.foot__logo sup{position:relative;top:-.55em;margin-left:.08em;font-size:.4em;line-height:0;vertical-align:baseline;opacity:.8}
+.foot__tag{margin-top:16px;max-width:30ch;font-size:16px;line-height:1.45;letter-spacing:-.015em;color:rgba(243,241,236,.86);text-wrap:balance}
+.foot__h{margin-bottom:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,241,236,.7)}
+.foot__col ul{list-style:none;display:grid;gap:2px}
+.foot__col a{display:inline-flex;align-items:center;gap:6px;padding:5px 0;font-size:16px;letter-spacing:-.015em;overflow-wrap:anywhere;transition:opacity .2s}
+.foot__col a:hover{opacity:.6}
+.foot__col a svg{flex:none;translate:0 1px}
+.foot__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:64px;padding:20px 0 calc(20px + var(--safe-b));border-top:1px solid rgba(243,241,236,.28);font-size:13px;letter-spacing:-.005em;color:rgba(243,241,236,.86)}
+.foot__copy{max-width:32ch}
+.foot__up{display:inline-flex;align-items:center;gap:14px;font-size:14px;letter-spacing:-.015em;color:var(--ink)}
+.foot__upicon{display:grid;place-items:center;width:40px;height:40px;background:var(--ink);color:var(--bg);text-shadow:none}
+.foot__upicon svg{transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.foot__up:hover .foot__upicon svg{transform:translateY(-3px)}
+@media (min-width:700px){
+  .foot{padding-top:96px}
+  .foot__top{grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 0;grid-template-areas:"brand brand brand brand brand brand" "links links contact contact social social"}
+  .foot--full .foot__top{grid-template-areas:"brand brand brand brand brand brand" "links links links social social social";gap:44px 0}
+  .foot__logo{font-size:clamp(48px,8vw,64px)}
+  .foot__tag{max-width:34ch;font-size:18px}
+  .foot__copy{max-width:none}
+  .foot__agendar{padding-bottom:72px}
+}
+@media (min-width:1024px){
+  .foot{padding-top:112px}
+  .foot__top{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:start;grid-template-areas:"brand brand links contact" "brand brand links social"}
+  .foot--full .foot__top{grid-template-areas:"brand brand links social";padding-top:28px}
+  .foot__brand{padding-right:24px}
+  .foot__logo{font-size:clamp(44px,calc(var(--col) * .26),64px)}
+  .foot__tag{font-size:17px}
+  .foot__contact,.foot__links{padding-right:12px}
+  .foot__social{margin-top:36px}
+  .foot--full .foot__social{margin-top:0}
+  .foot__bar{margin-top:88px}
+  .foot--full .foot__bar{margin-top:24px;padding:12px 0 calc(12px + var(--safe-b))}
+  .foot--full .foot__links ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}   /* links em 2 colunas: o rodapé inteiro cabe numa tela */
+  .foot--full .foot__agendar{padding-bottom:36px}
+  .foot--full .foot__col a{padding:3px 0}
+  .foot--full .foot__tag{margin-top:12px}
+  /* rodapé revelado: fica parado no pé da tela, por baixo do Sobre, que sobe e o descobre (o Sobre e o resto do site ficam em <main>, acima dele) */
+  .foot.is-reveal{position:sticky;bottom:0;z-index:0;min-height:100vh;min-height:100svh;padding-top:calc(var(--hh) + var(--safe-t) + 24px)}
+  .foot.is-reveal .foot__in{justify-content:flex-end}   /* a sobra de altura fica no topo (só o degradê): o Agendar e os links descem juntos até a linha que divide */
+  .foot.is-reveal .foot__agendar{padding-bottom:52px}
+}
+@media (prefers-reduced-motion:reduce){.foot__upicon svg,.foot__col a{transition:none}}
+
+
+/* ---------- Sobre: a mesma identidade da Hero e do Processo ----------
+   1) palavra em Geist Pixel vermelha na citação; 2) onda de pontos ao tocar/clicar (o mesmo efeito da Hero, em vermelho sobre o branco);
+   3) linhas-guia que se desenham e, no desktop, a célula sob o cursor acende; 4) o "06" dentro da frase, que conta. */
+.apix{font-family:"Geist Pixel","Geist",monospace;font-weight:400;font-size:.96em;letter-spacing:-.035em;color:var(--brand);-webkit-text-stroke:.01em currentColor}
+
+/* "06" dentro da frase: o mesmo pixel vermelho de "clareza", e conta de 00 a 06 quando a frase aparece */
+.apix.acount{display:inline-block;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  .about.is-live.is-on::before{transition-duration:.01ms!important;transition-delay:0s!important}
+}
+
+/* TRANSFORMAÇÃO faixa -> barra do rodapé (desktop, .has-peek): a faixa "Vamos conversar… / Contato ↓" sai e, no mesmo lugar, entram
+   "© 2026…" e "Voltar ao topo ↑". Ajuste fino: --bar-delay (espera da entrada, para a faixa sair primeiro), --bar-dur e --bar-stagger. */
+@media (min-width:1024px){
+  .foot--full.is-reveal{--bar-delay:.14s;--bar-dur:.42s;--bar-stagger:.04s}
+  .foot--full.is-reveal .foot__copy{overflow:hidden}
+  .foot--full.is-reveal .fw,.foot--full.is-reveal .foot__uptxt{display:inline-block}
+  .foot--full.is-reveal .fw,.foot--full.is-reveal .foot__uptxt,.foot--full.is-reveal .foot__upicon{transition:transform var(--bar-dur) cubic-bezier(.2,.7,.2,1) calc(var(--bar-delay) + var(--i,0) * var(--bar-stagger)),opacity .3s ease calc(var(--bar-delay) + var(--i,0) * var(--bar-stagger))}
+  .foot--full.is-reveal .foot__up{--i:4}
+  /* guardado: some rápido, sem espera (a faixa volta no lugar) */
+  .foot--full.is-reveal.bar-hold .fw,.foot--full.is-reveal.bar-hold .foot__uptxt,.foot--full.is-reveal.bar-hold .foot__upicon{transform:translateY(.9em);opacity:0;transition-delay:0s;transition-duration:.26s}
+}
+@media (prefers-reduced-motion:reduce){.foot--full .fw,.foot--full .foot__uptxt,.foot--full .foot__upicon{transition:none!important}}
+
+/* ---------- Barra de rolagem (a mesma do site antigo; só desktop com mouse) ----------
+   Trilho fino com a linha branca e haste vermelha de ponta reta. O trilho é sempre o papel claro (#f3f1ec), na home e nas páginas de projeto.
+   AJUSTE: largura em --sb; cor da haste em background; cor da linha em border-left do trilho.
+   Chrome/Edge/Safari usam ::-webkit-scrollbar; Firefox usa scrollbar-color. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  :root{--sb:14px}
+  ::-webkit-scrollbar{width:var(--sb);height:var(--sb)}
+  ::-webkit-scrollbar-track{background:#f3f1ec;border-left:1px solid #fff}
+  ::-webkit-scrollbar-thumb{background:var(--brand);background-clip:padding-box;border:4px solid transparent;border-left-width:5px;min-height:56px}
+  ::-webkit-scrollbar-corner{background:#f3f1ec}
+  @supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--brand) #f3f1ec}}
+}
+
+/* ---------- Troca de idioma ----------
+   Em inglês o corpo da página espera o i18n.js trocar os textos (evita piscar em português).
+   Ao clicar em PT / EN os textos trocam na própria página, sem recarregar nem piscar (veja js/i18n.js). */
+html.is-en:not(.i18n-ready) body{visibility:hidden}
+
+/* Cabeçalho "Projetos selecionados": em inglês, "Selected projects" até o tablet e só "Projects" no desktop (onde a 2ª palavra some) */
+.en-d{display:none}
+@media (min-width:1024px){.en-m{display:none}.en-d{display:inline}}
