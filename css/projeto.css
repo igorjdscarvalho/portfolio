@@ -1,0 +1,208 @@
+/* =====================================================================
+   PÁGINAS DE PROJETO (projetos/*.html)
+   Mesma identidade da página inicial: fundo escuro, linhas-guia, Geist e vermelho da marca.
+   Grade: as mesmas linhas-guia do resto do site.
+     desktop (>= 1024px)  4 colunas entre as 5 linhas centrais: fatos/rótulos na 1ª coluna, textos a partir da 2ª linha-guia
+     tablet (700–1023px)  6 colunas: fatos/rótulos nas 2 primeiras, textos a partir da linha do meio
+     celular              tudo empilhado, de uma linha-guia à outra
+   Imagens e vídeos ocupam a largura toda da grade e encostam nas linhas-guia (sem recuo).
+   Módulos reordenáveis dentro de .project-flow (veja o comentário dos modelos em CONTINUIDADE-PORTFOLIO.md).
+   ===================================================================== */
+:root{
+  /* TEMA CLARO: nas páginas de projeto (e nas janelas do Instagram) --bg é o papel claro e --ink o texto escuro. O rodapé e o topo mantêm as cores do site. */
+  --mut:rgba(16,15,20,.62);        /* texto de apoio */
+  --line:rgba(16,15,20,.18);       /* linhas finas */
+  --card:#e7e4dd;                  /* fundo de cartões e de imagens enquanto carregam */
+  --acc:var(--brand);              /* o vermelho da marca (os estilos do Instagram usam --acc) */
+  --r:0px;                         /* o site é de cantos retos */
+}
+[hidden]{display:none!important}   /* o Instagram (post e stories) usa o atributo hidden para esconder as janelas abertas */
+.mono{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- Medidas da grade (as mesmas das outras seções do site) ---------- */
+.pj{
+  --pad:20px; --inset:0px;
+  --col:calc((min(100vw,430px) - var(--pad) * 2) / 6);
+  --hfs:min(42px,calc((min(100vw,430px) - var(--pad) * 2) * .11429));   /* tamanho-base do título da Hero */
+  --n:1; --lz:1; --tx:1;                   /* colunas da grade do texto e quantas ficam no lado esquerdo (fatos/rótulos) */
+  --project-module-gap:12px;       /* espaço entre mídia e mídia */
+  --project-text-breathing:36px;   /* respiro em volta dos blocos de texto */
+  --project-solution-breathing:44px;
+  position:relative;isolation:isolate;background:var(--bg);color:var(--ink);
+}
+.pj,.ig-ov,.ig-sv{--bg:#f3f1ec;--ink:#100f14}
+@media (min-width:700px){
+  .pj{
+    --pad:40px; --col:calc((min(100vw,2200px) - var(--pad) * 2) / 6);
+    --hfs:clamp(52px,8.6vw,80px);
+    --n:6; --lz:2; --tx:4;
+    --project-module-gap:20px; --project-text-breathing:56px; --project-solution-breathing:72px;
+  }
+  .pj .wrap{max-width:none;padding-left:calc(50% - var(--col) * 3 + var(--inset));padding-right:calc(50% - var(--col) * 3 + var(--inset))}
+}
+@media (min-width:1024px){
+  .pj{--pad:32px;--inset:var(--col);--hfs:max(48px,min(calc(var(--col) * .3),11vh));--n:4;--lz:1;--tx:3;--project-text-breathing:72px;--project-solution-breathing:88px}
+}
+/* linhas-guia (as mesmas da Hero) */
+.pj::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(50% - var(--col) * 3);width:calc(var(--col) * 6 + 1px);
+  background:linear-gradient(90deg,rgba(16,15,20,.09) 1px,transparent 1px) 0 0/calc((100% - 1px) / 6) 100%;
+}
+
+/* ---------- Topo da página: Voltar + título ---------- */
+.det{padding-top:calc(var(--hh) + var(--safe-t) + 28px)}
+.pj__back{
+  display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 20px 0 14px;
+  border:1px solid rgba(16,15,20,.42);font-size:14px;letter-spacing:-.015em;
+  transition:background-color .25s,color .25s,border-color .25s;
+}
+/* entrada: sobe e acende, na mesma curva e duração dos blocos do Agendar (.ab-blk em style.css) */
+.pj__back{animation:pj-rise .7s cubic-bezier(.7,0,.2,1) .15s both,pj-fade .6s cubic-bezier(.6,0,.3,1) .15s both}
+@keyframes pj-rise{from{transform:translateY(.8em)}to{transform:none}}
+@keyframes pj-fade{from{opacity:0}to{opacity:1}}
+@media (hover:hover){
+  .pj__back{position:relative;isolation:isolate;overflow:hidden;transition:color .3s,border-color .3s}
+  .pj__back::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);translate:0 101%;transition:translate .35s cubic-bezier(.7,0,.2,1)}
+  .pj__back:hover{color:var(--bg);border-color:var(--ink)}
+  .pj__back:hover::before{translate:0 0}
+}
+.det h1{margin:36px 0 40px;font-weight:500;font-size:calc(var(--hfs) * 1.1);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+@media (min-width:700px){.det{padding-top:calc(var(--hh) + var(--safe-t) + 40px)}.det h1{margin:56px 0 64px}}
+@media (min-width:1024px){.det h1{margin:64px 0 72px}}
+
+/* ---------- Fluxo de módulos ---------- */
+.det .project-flow{display:flex;flex-direction:column;gap:var(--project-module-gap)}
+.det .project-flow>.dg{margin-bottom:0}
+.det .project-flow>.project-text-block{padding-block:var(--project-text-breathing)}
+.det .project-flow>.project-solution{padding-block:var(--project-solution-breathing)}
+.det .project-flow>.project-text-block + .project-solution{padding-top:0}
+.det .project-flow>.project-text-block:first-child{padding-top:0}
+.det .project-flow>.project-text-block:last-child{padding-bottom:0}
+.det .project-flow>.project-text-block .project-copy p:last-child{margin-bottom:0}
+.det .project-flow>.ig{margin-top:0}
+
+/* blocos de texto: celular empilhado; tablet/desktop em colunas da grade */
+.det .dg{display:grid;gap:28px}
+@media (min-width:700px){
+  .det .dg{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:0;align-items:start}
+  .det .project-facts,.det .project-solution-label{grid-column:1 / span var(--lz);padding-right:24px}
+  .det .project-about,.det .project-solution-content{grid-column:var(--tx) / -1}   /* o texto começa na linha-guia do meio */
+  .det .project-about{padding-top:16px}   /* "Sobre o projeto" fica na mesma altura de "Cliente" (a linha forte fica só em cima dos fatos) */
+  .det .project-solution-label,.det .project-solution-content{padding-top:0}
+}
+
+/* fatos: Cliente, Serviços, Segmento */
+.det .project-facts{border-top:2px solid var(--ink)}
+.det .project-fact{margin:0;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.det .project-fact:last-child{border-bottom:0}
+.det .project-fact dt{margin:0 0 8px;color:var(--mut)}
+.det .project-fact dd{margin:0;font-size:16px;font-weight:500;line-height:1.35;letter-spacing:-.015em}
+.det .project-services{display:block}
+@media (min-width:1024px){.det .project-fact dd{font-size:15px}}
+
+/* Sobre o projeto */
+.det .project-about-title,.det .project-solution-label{margin:0 0 18px;color:var(--mut);font-weight:500}
+.det .project-solution-label{margin-bottom:0}
+.det .project-about p{margin:0 0 16px;font-size:clamp(20px,calc(var(--hfs) * .6),28px);font-weight:500;line-height:1.22;letter-spacing:-.03em;text-wrap:pretty}
+@media (min-width:1024px){.det .project-about p{font-size:clamp(19px,calc(var(--col) * .092),24px);line-height:1.25}}
+
+/* Solução */
+.det .project-solution-intro{margin:0;font-size:clamp(20px,calc(var(--hfs) * .6),26px);font-weight:500;line-height:1.25;letter-spacing:-.03em;text-wrap:pretty}
+@media (min-width:1024px){.det .project-solution-intro{font-size:clamp(19px,calc(var(--col) * .092),24px)}}
+.det .project-solution-block{margin-top:30px}
+.det .project-solution-block h3{margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.det .project-solution-block p,.det .project-solution-block ul{color:var(--mut);font-size:16px;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.det .project-solution-block p{margin:0}
+.det .project-solution-block ul{margin:20px 0 0;padding-left:22px}
+.det .project-solution-block li{padding-left:2px;margin:4px 0}
+@media (max-width:699px){.det .project-solution{gap:14px}}
+
+/* páginas de redes sociais: "Sobre o projeto" e "Solução" ficam um abaixo do outro, separados por uma linha fina */
+.det.project-social{--project-social-divider-space:36px}
+.det.project-social .project-about>.project-social-solution{margin:var(--project-social-divider-space) 0 0;padding:var(--project-social-divider-space) 0 0;border-top:1px solid var(--line)}
+.det.project-social .project-about>.project-social-solution .project-solution-label{margin:0 0 16px}
+@media (max-width:699px){
+  .det.project-social{--project-social-divider-space:24px}
+  .det.project-social .project-overview{gap:8px}
+  .det.project-social .project-about{border-top:1px solid var(--line);padding-top:var(--project-social-divider-space)}
+  /* o "Informação" fica escondido no celular, então Segmento virava o último visível mas ainda tinha a própria linha: ficavam 2 linhas.
+     Fica só a linha de cima de "Sobre o projeto"; o espaço acima dela (16 + 8 do gap) iguala o de baixo (24px). */
+  .det.project-social .project-fact:has(+ .project-fact--info){border-bottom:0;padding-bottom:calc(var(--project-social-divider-space) - 8px)}
+}
+
+/* ---------- Galeria: mídias de uma linha-guia à outra ---------- */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--project-module-gap)}
+.gal .full{grid-column:1/-1}
+.gal .solo{grid-column:1/-1;width:50%;justify-self:center}   /* 50% = as duas colunas do meio */
+.gal img,.gal video{display:block;width:100%;height:auto;background:var(--card)}
+@media (max-width:699px){.gal{grid-template-columns:1fr}.gal .solo{width:100%}}
+
+/* ---------- CTA final e navegação entre projetos ---------- */
+/* Respiro acima do CTA (depois da última mídia) e abaixo da navegação (antes do rodapé): sempre iguais entre si.
+   celular 56px (antes 36 em cima), tablet 56px, desktop 72px (antes 56 embaixo). */
+.next{--next-gap:56px;--next-top:52px;padding:var(--next-top) 0 var(--next-gap)}   /* em cima (depois da última mídia) um pouco menor: a mídia clara parece terminar antes */
+@media (min-width:1024px){.next{--next-gap:72px;--next-top:66px}}
+.project-cta{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:18px 20px;margin-bottom:var(--project-module-gap);background:var(--brand);color:#fff}
+.project-cta h2{margin:0;font-size:clamp(24px,calc(var(--hfs) * .66),40px);font-weight:500;letter-spacing:-.05em;line-height:1.05}
+.project-cta-whatsapp{
+  --whatsapp-icon-cutout:#100f14;
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:none;height:52px;padding:0 22px;
+  background:#100f14;color:#fff;border:1px solid #100f14;font-size:15px;letter-spacing:-.01em;
+  transition:background-color .25s,color .25s;
+}
+.project-cta-whatsapp svg{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
+.project-cta-whatsapp svg path:first-child{fill:currentColor;stroke:none}
+.project-cta-whatsapp svg path:nth-child(2){fill:var(--whatsapp-icon-cutout);stroke:none}
+.project-cta-whatsapp svg path:nth-child(2){transition:fill .3s}
+.project-cta-whatsapp:focus-visible{--whatsapp-icon-cutout:#fff;background:#fff;color:#100f14}
+@media (hover:hover){
+  .project-cta-whatsapp{position:relative;isolation:isolate;overflow:hidden;transition:color .3s,border-color .3s}
+  .project-cta-whatsapp::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;translate:0 101%;transition:translate .35s cubic-bezier(.7,0,.2,1)}
+  .project-cta-whatsapp:hover{--whatsapp-icon-cutout:#fff;color:#100f14;border-color:#fff}
+  .project-cta-whatsapp:hover::before{translate:0 0}
+}
+@media (min-width:700px){
+  .project-cta{flex-direction:row;justify-content:space-between;align-items:center;gap:32px;padding:calc(var(--col) * .15) calc(var(--col) * .2)}
+}
+.project-nav{display:grid;grid-template-columns:1fr;gap:var(--project-module-gap)}
+@media (min-width:700px){.project-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.project-nav-card{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;padding:16px 20px 18px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);transition:border-color .25s,background-color .25s;
+}
+@media (min-width:700px){.project-nav-card{min-height:calc(var(--col) * .62);padding:18px 24px 20px}}
+.project-nav-card:hover{border-color:var(--brand)}
+.project-nav-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pn-label{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pn-arrow{display:inline-flex;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.prev-card:hover .pn-arrow{transform:translateX(-4px)}.next-card:hover .pn-arrow{transform:translateX(4px)}
+.next-card .pn-label,.next-card h3{justify-content:flex-end;text-align:right}
+.project-nav-card h3{margin:0;font-size:clamp(24px,calc(var(--hfs) * .64),38px);font-weight:500;letter-spacing:-.05em;line-height:1}
+@media (max-width:699px){.next-card .pn-label,.next-card h3{justify-content:flex-start;text-align:left}}
+
+/* capa que segue o cursor sobre o card (só desktop com mouse; a regra de .pv fica no style.css) */
+.pv.on{opacity:1}
+
+/* ---------- Rodapé clássico nas páginas de projeto ---------- */
+.pjpage .foot{margin-top:0}
+/* topo escuro sobre o papel claro (quando rola, volta ao branco translúcido do site) */
+.pjpage .header:not(.is-scrolled){color:#100f14;border-bottom-color:rgba(16,15,20,.16)}   /* a linha de baixo do topo já aparece sem rolagem (antes só surgia após a 1ª rolagem), na mesma cor da versão rolada */
+
+@media (prefers-reduced-motion:reduce){.pj__back{animation:none}.pj__back,.pj__back svg,.project-nav-card,.pn-arrow,.project-cta-whatsapp{transition:none}}
+
+/* celular: textos um pouco menores, para o parágrafo de "Sobre o projeto" não virar uma parede */
+@media (max-width:699px){
+  .det .project-about p{font-size:19px;line-height:1.3}
+  .det .project-solution-intro{font-size:19px}
+}
+
+/* faixa da barra de rolagem (scrollbar-gutter) no mesmo papel claro da página */
+html:has(body.pjpage){background:#f3f1ec}
+
+/* celular: o título do CTA quebra em "Quer algo assim para / a sua marca?" e as linhas ganham um respiro; a margem negativa devolve esse espaço
+   (o retângulo vermelho mantém a mesma altura, só o texto fica mais perto do botão) */
+.br-m{display:none}
+@media (max-width:699px){
+  .br-m{display:inline}
+  .project-cta h2{line-height:1.16;margin-bottom:-.22em}
+}
