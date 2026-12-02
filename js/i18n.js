@@ -386,6 +386,8 @@
     ["Posts, carrossel e stories combinam imagens de alto padrão, listas de diferenciais de cada projeto e datas comemorativas, em um visual limpo que usa o laranja como cor de destaque.", "Posts, carousel and stories combine high-end imagery, lists of each project’s highlights and commemorative dates, in a clean look that uses orange as the accent color."],
     ["Foto de perfil de @lucianabernardesarq", "Profile picture of @lucianabernardesarq"],
     ["Sua casa deve contar sua história", "Your home should tell your story"],
+    ["Arquitetura para Saúde: funcionalidade, segurança e acolhimento para o seu consultório ou clínica", "Architecture for Health: functionality, safety and warmth for your practice or clinic"],
+    ["Post: Arquitetura para Saúde: funcionalidade, segurança e acolhimento para o seu consultório ou clínica", "Post: Architecture for Health: functionality, safety and warmth for your practice or clinic"],
     ["Post: Sua casa deve contar sua história", "Post: Your home should tell your story"],
     ["Você não precisa lidar com tudo sozinho", "You don’t have to deal with everything alone"],
     ["Post: Você não precisa lidar com tudo sozinho", "Post: You don’t have to deal with everything alone"],
