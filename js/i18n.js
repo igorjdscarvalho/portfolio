@@ -92,6 +92,9 @@
     ["GM Imobiliária — Design para redes sociais | Igor Carvalho", "GM Imobiliária — Social media design | Igor Carvalho"],
     ["Design para redes sociais da GM Imobiliária: imóveis, dicas de compra e conteúdos institucionais em feed, carrosséis e stories.", "Social media design for GM Imobiliária: properties, buying tips and institutional content in feed, carousels and stories."],
     ["GM Imobiliária: design para redes sociais, por Igor Carvalho", "GM Imobiliária: social media design, by Igor Carvalho"],
+    ["Burgaria Raiz — Identidade visual e embalagens | Igor Carvalho", "Burgaria Raiz — Visual identity and packaging | Igor Carvalho"],
+    ["Identidade visual e embalagens da Burgaria Raiz, hamburgueria: sacolas, caixas e papéis de embrulho em preto, vermelho e creme.", "Visual identity and packaging for Burgaria Raiz, a burger joint: bags, boxes and wrapping paper in black, red and cream."],
+    ["Burgaria Raiz: identidade visual e embalagens, por Igor Carvalho", "Burgaria Raiz: visual identity and packaging, by Igor Carvalho"],
     ["Igor Carvalho: marcas, sites e ideias que funcionam", "Igor Carvalho: brands, websites and ideas that work"],
     /* index.ht */
     /* comum */
@@ -129,6 +132,8 @@
     ["Ver projeto Prudem Química", "View project Prudem Química"],
     ["Ver projeto Min Obras", "View project Min Obras"],
     ["Ver projeto GM Imobiliária", "View project GM Imobiliária"],
+    ["Ver projeto Burgaria Raiz", "View project Burgaria Raiz"],
+    ["Identidade Visual, Embalagens", "Visual Identity, Packaging"],
     ["Tem um projeto em mente?", "Have a project in mind?"],
     ["Agendar conversa", "Book a call"],
     ["Identidade visual", "Visual identity"],
@@ -429,6 +434,17 @@
     ["Potes de velas aromáticas Serenia com rótulos Lavanda Francesa, Flor de Cerejeira, Frutas Vermelhas, Limão Siciliano e Âmbar", "Serenia candle jars with labels French Lavender, Cherry Blossom, Red Berries, Sicilian Lemon and Amber"],
     ["Aba de navegador Serenia Aromas - Loja Oficial", "Serenia Aromas browser tab - Official Store"],
     ["Símbolo da Serenia sobre fundo escuro", "Serenia symbol on a dark background"],
+    /* burgaria */
+    ["Alimentação, Hamburgueria", "Food, Burger joint"],
+    ["A Burgaria Raiz é uma hamburgueria que defende o hambúrguer sem modinha: simples, honesto e feito com cuidado, do pão à carne. A marca nasceu para traduzir essa postura em uma identidade direta, cheia de personalidade e fácil de reconhecer.", "Burgaria Raiz is a burger joint that stands for burgers without the fads: simple, honest and made with care, from the bun to the beef. The brand was created to translate that attitude into a direct identity, full of personality and easy to recognize."],
+    ["O logotipo combina letras de traço marcante com um hambúrguer em destaque, em uma paleta de preto, vermelho e creme que une o clima de balcão tradicional à força de uma marca contemporânea.", "The logo combines boldly drawn lettering with a burger front and center, in a black, red and cream palette that blends the feel of a traditional counter with the strength of a contemporary brand."],
+    ["Sacola de papel preta da Burgaria Raiz segurada por uma mão, sobre fundo vermelho", "Black Burgaria Raiz paper bag held in one hand against a red background"],
+    ["A identidade parte da ideia de raiz: um hambúrguer feito do jeito certo, com personalidade própria e uma linguagem direta, sem exageros.", "The identity starts from the idea of roots: a burger made the right way, with its own personality and a direct language, without excess."],
+    ["Letras de traço marcante, grafismo vermelho e frases curtas como “Raiz, do pão à carne” e “Burguer raiz de verdade” levam o conceito às sacolas, caixas e papéis de embrulho, criando uma marca reconhecível a cada pedido.", "Boldly drawn lettering, a red graphic mark and short phrases like “Raiz, do pão à carne” and “Burguer raiz de verdade” carry the concept onto bags, boxes and wrapping paper, creating a brand that is recognizable with every order."],
+    ["Hambúrguer sobre papel de embrulho com o logotipo da marca ao lado da frase “Tem coisa boa demais pra você deixar passar”", "Burger on wrapping paper with the brand logo, next to the phrase “Tem coisa boa demais pra você deixar passar”"],
+    ["Embalagem de hambúrguer preta e laranja da Burgaria Raiz sobre bancada bege, em frente a azulejos terracota", "Black and orange Burgaria Raiz burger box on a beige counter, in front of terracotta tiles"],
+    ["Mão segurando um hambúrguer sobre papel de embrulho com o logotipo da Burgaria Raiz repetido", "Hand holding a burger on wrapping paper with the Burgaria Raiz logo repeated"],
+    ["Papel de bandeja com o padrão do logotipo da Burgaria Raiz apoiado em uma bandeja bege, sobre fundo vermelho", "Tray liner with the Burgaria Raiz logo pattern resting on a beige tray, against a red background"],
     /* script */
     ["Fechar menu", "Close menu"],
     ["marcas.", "brands."],
